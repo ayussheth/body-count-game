@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --base-blue: #0052FF;
+  --base-dark: #0A0B0D;
+  --glow-blue: rgba(0, 82, 255, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: #0A0B0D;
+  color: white;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0B0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0052FF;
+  border-radius: 3px;
+}
+
+/* Glassmorphism base */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 30px rgba(0, 82, 255, 0.4), 0 0 60px rgba(0, 82, 255, 0.1);
+}
+
+.glow-blue-sm {
+  box-shadow: 0 0 15px rgba(0, 82, 255, 0.3);
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(0, 82, 255, 0.8), 0 0 40px rgba(0, 82, 255, 0.4);
+}
+
+/* Particle background */
+.particles-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #0052FF;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: float-particle linear infinite;
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+
+/* VS divider */
+.vs-divider {
+  background: linear-gradient(to bottom, transparent, #0052FF, transparent);
+  width: 2px;
+  position: relative;
+}
+
+.vs-circle {
+  background: radial-gradient(circle, #0052FF 0%, #003acc 50%, transparent 70%);
+  box-shadow: 0 0 40px rgba(0, 82, 255, 0.8), 0 0 80px rgba(0, 82, 255, 0.4);
+}
+
+/* Button hover effects */
+.btn-higher {
+  background: linear-gradient(135deg, #00c853, #00e676);
+  transition: all 0.2s ease;
+}
+
+.btn-higher:hover {
+  box-shadow: 0 0 30px rgba(0, 230, 118, 0.5);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-lower {
+  background: linear-gradient(135deg, #ff3d00, #ff6e40);
+  transition: all 0.2s ease;
+}
+
+.btn-lower:hover {
+  box-shadow: 0 0 30px rgba(255, 61, 0, 0.5);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Number counter animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.count-reveal {
+  animation: count-up 0.5s ease-out forwards;
+}
+
+/* Score pulse */
+@keyframes score-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); color: #00e676; }
+  100% { transform: scale(1); }
+}
+
+.score-pulse {
+  animation: score-pulse 0.4s ease-out;
+}
+
+/* Wrong answer shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.5s ease-out;
+}
